@@ -1,0 +1,33 @@
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local Money = Instance.new("NumberValue")
+    Money.Name = "Money"
+    Money.Value = 0
+    Money.Parent = leaderstats
+end)
+
+local REWARD_TIME = 1
+local REWARD_AMOUNT = 1000000000000
+
+while true do
+    task.wait(REWARD_TIME)
+
+    for _, player in ipairs(Players:GetPlayers()) do
+        local char = player.Character
+        local hum = char and char:FindFirstChild("Humanoid")
+
+        if hum and hum.Health > 0 then
+            local money = player:FindFirstChild("leaderstats") and
+                          player.leaderstats:FindFirstChild("Money")
+
+            if money then
+                money.Value += REWARD_AMOUNT
+            end
+        end
+    end
+end
